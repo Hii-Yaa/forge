@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+factory.db
+test.db
+*.sqlite
+.venv/
+venv/
