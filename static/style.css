@@ -1,0 +1,91 @@
+:root {
+  --bg: #f7f6f3; --card: #fff; --ink: #1d1d1f; --muted: #8a8a8e;
+  --line: #e3e1dc; --accent: #6b4fbb; --warn: #b4441f; --warnbg: #fdeee8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font: 15px/1.55 -apple-system, "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP", system-ui, sans-serif; color: var(--ink); background: var(--bg);
+}
+header {
+  display: flex; align-items: baseline; gap: 1rem; padding: .8rem 1.4rem;
+  background: var(--ink); color: #fff;
+}
+.brand { color: #fff; text-decoration: none; font-weight: 700; }
+.brand span { font-weight: 400; opacity: .6; font-size: .8em; margin-left: .3rem; }
+.crumbs, .crumbs a { color: #cfcfd4; text-decoration: none; font-size: .9em; }
+main { max-width: 1040px; margin: 0 auto; padding: 1.4rem; }
+footer { text-align: center; color: var(--muted); padding: 2rem 1rem; font-size: .85em; }
+h1 { font-size: 1.5rem; margin: .2rem 0 .4rem; }
+h2 { font-size: 1.05rem; margin: 1.2rem 0 .5rem; }
+h3 { font-size: .98rem; margin: 0 0 .4rem; }
+.muted { color: var(--muted); font-size: .9em; }
+a { color: var(--accent); }
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 1rem 1.1rem; margin: .8rem 0;
+}
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+
+label { display: block; margin: .6rem 0; font-size: .92em; }
+input, textarea, select {
+  width: 100%; padding: .5rem; margin-top: .2rem; border: 1px solid var(--line);
+  border-radius: 7px; font: inherit; background: #fff;
+}
+label.check { display: flex; align-items: center; gap: .4rem; }
+label.check input { width: auto; margin: 0; }
+button {
+  background: var(--accent); color: #fff; border: 0; border-radius: 7px;
+  padding: .55rem 1.1rem; font: inherit; cursor: pointer; margin-top: .5rem;
+}
+button:disabled { background: var(--muted); cursor: not-allowed; }
+fieldset { border: 1px solid var(--line); border-radius: 8px; margin: .6rem 0; }
+legend { padding: 0 .4rem; font-size: .85em; color: var(--muted); }
+
+.list { list-style: none; padding: 0; margin: .4rem 0; }
+.list li { padding: .35rem 0; border-bottom: 1px solid var(--line); }
+.list.inputs .preview { color: var(--muted); font-size: .85em; }
+
+.line { display: flex; align-items: stretch; flex-wrap: wrap; gap: .3rem; }
+.station {
+  display: block; text-decoration: none; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 8px; padding: .5rem .6rem; min-width: 110px;
+}
+.station:hover { border-color: var(--accent); }
+.st-label { font-weight: 600; font-size: .85em; }
+.st-out { font-size: .75em; }
+.st-dwell { font-size: .72em; color: var(--accent); margin-top: .2rem; }
+.arrow { align-self: center; color: var(--muted); }
+
+.badge {
+  display: inline-block; font-size: .72em; padding: .1rem .45rem; border-radius: 20px;
+  background: #eee; color: #444; margin: 0 .15rem;
+}
+.badge.lock { background: #fff3cd; color: #7a5b00; }
+.badge.confirmatory { background: #e6f0ff; color: #1a4f9c; }
+.badge.exploratory { background: #f0e6ff; color: #5a2d9c; }
+.badge.sb { background: #ffe3d6; color: #9c3a1a; }
+.badge.discard { background: #eee; color: #888; text-decoration: line-through; }
+
+.warn { background: var(--warnbg); border: 1px solid #e9c4b4; color: var(--warn);
+  padding: .6rem .8rem; border-radius: 8px; margin: .6rem 0; }
+
+.chatlog { max-height: 300px; overflow-y: auto; margin-bottom: .5rem; }
+.msg { border-left: 3px solid var(--line); padding: .2rem .6rem; margin: .4rem 0; }
+.msg .who { font-weight: 600; font-size: .8em; color: var(--accent); }
+.msg .time { margin-left: .4rem; font-size: .75em; }
+.msg .text { white-space: pre-wrap; }
+
+table.kv { width: 100%; border-collapse: collapse; }
+table.kv th { text-align: left; width: 30%; vertical-align: top; color: var(--muted);
+  font-weight: 500; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+table.kv td { padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+.pre { white-space: pre-wrap; }
+
+table.log { width: 100%; border-collapse: collapse; font-size: .85em; }
+table.log th, table.log td { text-align: left; padding: .3rem .5rem;
+  border-bottom: 1px solid var(--line); vertical-align: top; }
+table.log code { font-size: .9em; word-break: break-all; }
+code { background: #f0eee9; padding: .05rem .25rem; border-radius: 4px; }
